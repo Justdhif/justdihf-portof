@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Agent rules and internal instructions
+AGENTS.md
+GEMINI.md
+.cursorrules
+.agents/
+
