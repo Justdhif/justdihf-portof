@@ -258,20 +258,20 @@ function ProjectCard({
           type="button"
           onClick={scrollToCard}
           aria-label={`Scroll to project ${project.number}: ${project.title}`}
-          className="w-full cursor-pointer group/header select-none flex items-center justify-between border-b border-slate-200/80 dark:border-white/10 px-4 sm:px-8 py-2 sm:py-2.5 bg-slate-100/90 dark:bg-[#131620] hover:bg-slate-200/90 dark:hover:bg-[#181d2a] active:scale-[0.995] transition-all text-left shrink-0"
+          className="w-full cursor-pointer group select-none flex items-center justify-between border-b border-slate-200/80 dark:border-white/10 px-4 sm:px-8 py-2 sm:py-2.5 bg-slate-100/90 dark:bg-[#131620] hover:bg-slate-200/90 dark:hover:bg-[#181d2a] active:scale-[0.995] transition-all text-left shrink-0"
         >
           <div className="flex items-center gap-2 sm:gap-3 truncate pr-2">
-            <span className="font-syne tabular-nums text-xs sm:text-sm font-black text-slate-950 dark:text-white group-hover/header:text-violet-600 dark:group-hover/header:text-violet-400 transition-colors shrink-0">
+            <span className="font-syne tabular-nums text-xs sm:text-sm font-black text-slate-950 dark:text-white group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors shrink-0">
               {project.number}
             </span>
             <span className="h-1 w-1 rounded-full bg-slate-400 dark:bg-slate-600 shrink-0" />
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 group-hover/header:text-slate-900 dark:group-hover/header:text-white transition-colors truncate">
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-white transition-colors truncate">
               {project.category}
             </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 group-hover/header:border-violet-300 dark:group-hover/header:border-violet-500/40 transition-colors">
+            <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-white/5 px-2 sm:px-2.5 py-0.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 group-hover:border-violet-300 dark:group-hover:border-violet-500/40 transition-colors">
               <Layers className="h-3 w-3 text-violet-600 dark:text-violet-400 hidden sm:inline" />
               <span className="hidden sm:inline">Project </span>
               {index + 1} of {total}

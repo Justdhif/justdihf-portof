@@ -112,8 +112,8 @@ export function ThemePullCord({ theme, toggleTheme }: ThemePullCordProps) {
           <div
             className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
               theme === 'dark'
-                ? 'bg-slate-400 shadow-[0_0_4px_rgba(255,255,255,0.4)]'
-                : 'bg-white shadow-[0_0_8px_rgba(255,255,255,1)] animate-pulse'
+                ? 'bg-slate-400 shadow-[0_0_4px_white/40]'
+                : 'bg-white shadow-[0_0_8px_white] animate-pulse'
             }`}
           />
           <div

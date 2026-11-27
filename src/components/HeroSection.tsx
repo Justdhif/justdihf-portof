@@ -165,7 +165,7 @@ export function HeroSection({ theme }: HeroSectionProps) {
             animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
             exit={{ y: -30, opacity: 0, filter: 'blur(6px)' }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="font-syne text-7xl lg:text-8xl xl:text-9xl 2xl:text-[9.5rem] font-black uppercase tracking-tight text-slate-900/10 dark:text-white/[0.12] leading-none whitespace-nowrap text-center transition-colors"
+            className="font-syne text-7xl lg:text-8xl xl:text-9xl 2xl:text-[9.5rem] font-black uppercase tracking-tight text-slate-900/10 dark:text-white/10 leading-none whitespace-nowrap text-center transition-colors"
           >
             {rotatingWords[wordIndex]}
           </motion.h1>
