@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Code2, Terminal, Sparkles } from 'lucide-react'
+import { RoughHighlight } from './RoughHighlight'
 
 const highlights = [
   {
@@ -67,7 +68,11 @@ export function AboutSection() {
           </span>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <h2 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950 dark:text-white transition-colors">
-              CURIOSITY TURNED INTO CRAFT<span className="text-violet-600 dark:text-violet-400">.</span>
+              CURIOSITY TURNED INTO{' '}
+              <RoughHighlight type="highlight" padding={[2, 8]} delay={450}>
+                CRAFT
+              </RoughHighlight>
+              <span className="text-violet-600 dark:text-violet-400">.</span>
             </h2>
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-800 dark:text-slate-200 shrink-0">
               Developer &amp; Student

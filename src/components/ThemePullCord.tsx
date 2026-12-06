@@ -7,18 +7,42 @@ interface ThemePullCordProps {
 }
 
 export function ThemePullCord({ theme, toggleTheme }: ThemePullCordProps) {
+  const x = useMotionValue(0)
   const y = useMotionValue(0)
   const isAnimating = useRef(false)
   const wasDragged = useRef(false)
   const [isHovered, setIsHovered] = useState(false)
 
-  const cordLength = useTransform(y, (latest) => 72 + Math.max(0, latest))
+  const cordPath = useTransform([x, y], ([latestX, latestY]) => {
+    const dx = Number(latestX)
+    const dy = Number(latestY)
+    const endX = 8 + dx
+    const endY = Math.max(8, 72 + dy)
+    const sag = Math.min(22, Math.abs(dx) * 0.28)
+    const ctrlX = 8 + dx * 0.35
+    const ctrlY = endY * 0.55 + sag
+    return `M 8 0 Q ${ctrlX} ${ctrlY} ${endX} ${endY}`
+  })
+
+  const handleRotate = useTransform([x, y], ([latestX, latestY]) => {
+    const dx = Number(latestX)
+    const dy = Number(latestY)
+    const span = 72 + Math.max(0, dy)
+    const angle = (dx / span) * -38
+    return Math.max(-28, Math.min(28, angle))
+  })
 
   const triggerSnapClick = () => {
     if (isAnimating.current) return
     isAnimating.current = true
 
     toggleTheme()
+
+    animate(x, 0, {
+      type: 'spring',
+      stiffness: 420,
+      damping: 14,
+    })
 
     animate(y, [0, 30, -5, 0], {
       duration: 0.28,
@@ -34,26 +58,35 @@ export function ThemePullCord({ theme, toggleTheme }: ThemePullCordProps) {
     wasDragged.current = true
   }
 
-  const handleDragEnd = (_: unknown, info: { offset: { y: number }; velocity: { y: number } }) => {
+  const handleDragEnd = (
+    _: unknown,
+    info: { offset: { x: number; y: number }; velocity: { x: number; y: number } },
+  ) => {
     setTimeout(() => {
       wasDragged.current = false
     }, 60)
 
-    if (info.offset.y > 18 || info.velocity.y > 120) {
+    const pullDistance = Math.hypot(info.offset.x, info.offset.y)
+    const pullSpeed = Math.hypot(info.velocity.x, info.velocity.y)
+    const shouldToggle =
+      info.offset.y > 18 ||
+      (pullDistance > 28 && info.offset.y > 6) ||
+      info.velocity.y > 120 ||
+      (pullSpeed > 260 && info.offset.y > 4)
+
+    if (shouldToggle) {
       toggleTheme()
-      animate(y, 0, {
-        type: 'spring',
-        stiffness: 850,
-        damping: 18,
-        mass: 0.5,
-      })
-    } else {
-      animate(y, 0, {
-        type: 'spring',
-        stiffness: 850,
-        damping: 20,
-      })
     }
+
+    const springConfig = {
+      type: 'spring' as const,
+      stiffness: 420,
+      damping: 13,
+      mass: 0.65,
+    }
+
+    animate(x, 0, springConfig)
+    animate(y, 0, springConfig)
   }
 
   const handleClick = () => {
@@ -66,14 +99,12 @@ export function ThemePullCord({ theme, toggleTheme }: ThemePullCordProps) {
       <div className="w-3.5 h-1.5 rounded-b-md bg-slate-400 dark:bg-slate-600 shadow-sm" />
 
       <svg
-        className="w-4 overflow-visible text-slate-400 dark:text-slate-500 transition-colors"
+        className="w-4 overflow-visible text-slate-400 dark:text-slate-500 transition-colors pointer-events-none"
         style={{ height: 72 }}
       >
-        <motion.line
-          x1="8"
-          y1="0"
-          x2="8"
-          y2={cordLength}
+        <motion.path
+          d={cordPath}
+          fill="none"
           stroke="currentColor"
           strokeWidth="2.5"
           strokeDasharray="3 3.5"
@@ -82,10 +113,10 @@ export function ThemePullCord({ theme, toggleTheme }: ThemePullCordProps) {
       </svg>
 
       <motion.div
-        style={{ y }}
-        drag="y"
-        dragConstraints={{ top: 0, bottom: 45 }}
-        dragElastic={0.15}
+        style={{ x, y, rotate: handleRotate }}
+        drag
+        dragConstraints={{ top: -8, bottom: 56, left: -80, right: 32 }}
+        dragElastic={0.28}
         onDragStart={handleDragStart}
         onDragEnd={handleDragEnd}
         onClick={handleClick}
@@ -99,7 +130,7 @@ export function ThemePullCord({ theme, toggleTheme }: ThemePullCordProps) {
         onMouseLeave={() => setIsHovered(false)}
         role="button"
         tabIndex={0}
-        className="relative -mt-1 flex flex-col items-center cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-violet-500 rounded-full outline-none"
+        className="relative -mt-1 flex flex-col items-center cursor-grab active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-violet-500 rounded-full outline-none origin-top touch-none"
         aria-label={theme === 'dark' ? 'Tarik saklar untuk menyalakan mode terang' : 'Tarik saklar untuk menyalakan mode gelap'}
       >
         <div

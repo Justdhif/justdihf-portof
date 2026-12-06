@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import { Calendar, Briefcase, GraduationCap, ArrowUpRight } from 'lucide-react'
+import { RoughHighlight } from './RoughHighlight'
 
 interface ExperienceItem {
   year: string
@@ -178,7 +179,13 @@ export function ExperienceSection() {
                 // MY STORY
               </span>
               <h2 className="font-syne text-2xl sm:text-3xl font-black tracking-tight text-slate-950 dark:text-white transition-colors">
-                Let&apos;s go back in time<span className="text-violet-600 dark:text-violet-400">.</span>
+                Let&apos;s go back in{' '}
+                <span className="whitespace-nowrap">
+                  <RoughHighlight type="highlight" padding={[1, 6]} delay={350}>
+                    time
+                  </RoughHighlight>
+                  <span className="text-violet-600 dark:text-violet-400">.</span>
+                </span>
               </h2>
               <div className="mt-2 h-14 sm:h-16 flex items-center">
                 <AnimatePresence mode="popLayout">
@@ -342,7 +349,13 @@ export function ExperienceSection() {
               </span>
 
               <h2 className="font-syne text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950 dark:text-white transition-colors">
-                Let&apos;s go back in time<span className="text-violet-600 dark:text-violet-400">.</span>
+                Let&apos;s go back in{' '}
+                <span className="whitespace-nowrap">
+                  <RoughHighlight type="highlight" padding={[2, 6]} delay={350}>
+                    time
+                  </RoughHighlight>
+                  <span className="text-violet-600 dark:text-violet-400">.</span>
+                </span>
               </h2>
 
               <p className="max-w-md text-sm text-slate-600 dark:text-slate-400 leading-relaxed">

@@ -61,9 +61,7 @@ Explore real-world applications, developer utilities, and AI-powered systems fea
 | **04** | **CMD Todo List** | Minimalist UNIX-style CLI | React 19, TypeScript, Tailwind 4, Vite 7 | [Demo](https://cmd-todo-list.vercel.app/) • [Code](https://github.com/Justdhif/cmd-todo-list) |
 | **05** | **Bookera UKK** | Enterprise Library System | Laravel 12, Next.js 16, TypeScript, MySQL | [Code](https://github.com/Justdhif/bookera-ukk) *(Internal)* |
 | **06** | **Sisfo Sarpras** | Institutional Inventory System | Laravel 10, Livewire 3, Tailwind 4, MySQL | [Code](https://github.com/Justdhif/revisi-sarpras) *(Internal)* |
-| **07** | **AyaaBot (CuanHD)** | Discord Bot & 4K Image AI | Next.js 15, TypeScript, Sharp, Neon Postgres | [Demo](https://ayaabot.vercel.app) • [Code](https://github.com/Justdhif/ayaabot) |
-| **08** | **AM Prem VIP** | VIP Licensing & Automation | Express.js, Next.js, TypeScript, PostgreSQL | [Demo](https://amprem-api.vercel.app) • [Code](https://github.com/Justdhif/am_prem-api) |
-| **09** | **Crossword Game** | Web Interactive Game Engine | Next.js, TypeScript, Tailwind CSS, Lucide | [Demo](https://crossword-dusky.vercel.app/) • [Code](https://github.com/Justdhif/crossword) |
+| **07** | **AM Prem VIP** | VIP Licensing & Automation | Express.js, Next.js, TypeScript, PostgreSQL | [Demo](https://amprem-api.vercel.app) • [Code](https://github.com/Justdhif/am_prem-api) |
 
 ---
 

@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Download } from 'lucide-react'
+import { RoughHighlight } from './RoughHighlight'
+import cvPdf from '../assets/CV Nadhif Ararya W.pdf'
 
 export function ContactSection() {
   return (
@@ -21,7 +23,11 @@ export function ContactSection() {
 
           <h2 className="mt-4 font-syne text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] font-black tracking-tight text-slate-950 dark:text-white leading-[1.12] transition-colors">
             Got a project?<br />
-            Let&apos;s build it together<span className="text-violet-600 dark:text-violet-400">.</span>
+            Let&apos;s build it{' '}
+            <RoughHighlight type="underline" strokeWidth={2.5} padding={2} delay={450}>
+              together
+            </RoughHighlight>
+            <span className="text-violet-600 dark:text-violet-400">.</span>
           </h2>
 
           <p className="mt-5 max-w-xl text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -44,6 +50,16 @@ export function ContactSection() {
               className="inline-flex items-center rounded-full border border-slate-300 dark:border-white/20 bg-transparent px-6 py-3.5 text-sm font-bold text-slate-800 dark:text-white transition hover:border-slate-400 dark:hover:border-white/40 hover:bg-black/5 dark:hover:bg-white/5"
             >
               See my work
+            </a>
+
+            <a
+              href={cvPdf}
+              download="CV Nadhif Ararya W.pdf"
+              aria-label="Download CV Nadhif Ararya W"
+              className="group inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-white/20 bg-transparent px-6 py-3.5 text-sm font-bold text-slate-800 dark:text-white transition hover:border-violet-500 dark:hover:border-violet-400 hover:text-violet-600 dark:hover:text-violet-400 hover:bg-black/5 dark:hover:bg-white/5"
+            >
+              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+              <span>Download CV</span>
             </a>
           </div>
         </motion.div>

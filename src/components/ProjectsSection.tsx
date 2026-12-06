@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowUpRight, CheckCircle2, Layers, Terminal, Sparkles, Database, Bot, ShieldCheck, Gamepad2, Wrench, Wallet, Library } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, Layers, Terminal, Sparkles, Database, ShieldCheck, Wrench, Wallet, Library } from 'lucide-react'
+import { RoughHighlight } from './RoughHighlight'
 
 function GithubIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
   return (
@@ -19,7 +20,7 @@ interface Project {
   features: string[]
   stack: string[]
   accentColor: string
-  previewType: 'groq' | 'devkit' | 'cuan' | 'cmd' | 'bookera' | 'sarpras' | 'ayaa' | 'amprem' | 'crossword'
+  previewType: 'groq' | 'devkit' | 'cuan' | 'cmd' | 'bookera' | 'sarpras' | 'amprem'
   liveUrl?: string
   githubUrl: string
   icon: typeof Sparkles
@@ -140,25 +141,6 @@ const projects: Project[] = [
   },
   {
     number: '07',
-    title: 'AyaaBot (CuanHD)',
-    category: 'Discord Bot & Image AI',
-    tagline: 'Private Discord bot for AI image upscaling and HD enhancement with virtual economy.',
-    description:
-      'An autonomous Discord bot infrastructure built for creative communities. Features serverless HTTP interactions, Sharp-powered image processing pipelines, and a gamified virtual economy system.',
-    features: [
-      'Serverless Discord HTTP interaction handler on Next.js 15',
-      'High-resolution image processing and upscaling pipelines via Sharp',
-      'Database persistence with Neon PostgreSQL and Drizzle ORM',
-    ],
-    stack: ['Next.js 15', 'TypeScript', 'Sharp', 'Neon Postgres', 'Drizzle ORM'],
-    accentColor: 'text-purple-600 dark:text-purple-400',
-    previewType: 'ayaa',
-    liveUrl: 'https://ayaabot.vercel.app',
-    githubUrl: 'https://github.com/Justdhif/ayaabot',
-    icon: Bot,
-  },
-  {
-    number: '08',
     title: 'AM Prem VIP Platform',
     category: 'Subscription & Automation',
     tagline: 'VIP automation service, REST API, and member portal monorepo.',
@@ -175,25 +157,6 @@ const projects: Project[] = [
     liveUrl: 'https://amprem-api.vercel.app',
     githubUrl: 'https://github.com/Justdhif/am_prem-api',
     icon: ShieldCheck,
-  },
-  {
-    number: '09',
-    title: 'Crossword Game',
-    category: 'Interactive Web Game',
-    tagline: 'Interactive web-based crossword puzzle game with dynamic clue validation.',
-    description:
-      'A lightweight and addictive browser crossword puzzle engine. Features responsive grid navigation, dynamic letter collision checking, instant word validation, and timer challenge modes.',
-    features: [
-      'Dynamic interactive crossword grid with arrow-key navigation',
-      'Real-time anagram and clue answer verification engine',
-      'Lightweight zero-dependency client architecture',
-    ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vite', 'Lucide React'],
-    accentColor: 'text-teal-600 dark:text-teal-400',
-    previewType: 'crossword',
-    liveUrl: 'https://crossword-dusky.vercel.app/',
-    githubUrl: 'https://github.com/Justdhif/crossword',
-    icon: Gamepad2,
   },
 ]
 
@@ -499,23 +462,6 @@ function ProjectCard({
                   </div>
                 )}
 
-                {project.previewType === 'ayaa' && (
-                  <div className="space-y-2 font-sans text-xs">
-                    <div className="flex items-center justify-between bg-purple-50 dark:bg-purple-950/30 rounded-lg px-2.5 py-1.5">
-                      <span className="text-[11px] font-bold text-purple-800 dark:text-purple-200">
-                        Discord Bot (CuanHD)
-                      </span>
-                      <span className="text-[9px] font-bold text-purple-600 dark:text-purple-400 bg-purple-100 dark:bg-purple-900/60 px-2 py-0.5 rounded">
-                        Sharp 4K Upscale
-                      </span>
-                    </div>
-                    <div className="rounded-xl border border-slate-100 dark:border-white/5 bg-[#2b2d31] p-2.5 text-slate-100 text-[10px] space-y-1 font-mono">
-                      <p className="text-purple-300">/upscale scale:4x format:png</p>
-                      <p className="text-emerald-400">Rendered in 420ms | 3840x2160</p>
-                    </div>
-                  </div>
-                )}
-
                 {project.previewType === 'amprem' && (
                   <div className="space-y-2 font-sans text-xs">
                     <div className="flex items-center justify-between bg-rose-50 dark:bg-rose-950/30 rounded-lg px-2.5 py-1.5">
@@ -534,32 +480,6 @@ function ProjectCard({
                       <div className="rounded-lg bg-slate-50/70 dark:bg-[#181b24] p-2 border border-slate-100 dark:border-white/5">
                         <span className="text-slate-400 block mb-0.5">API Latency</span>
                         <span className="text-emerald-600 dark:text-emerald-400 font-bold">&lt; 25ms Global</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {project.previewType === 'crossword' && (
-                  <div className="space-y-2 font-mono text-xs">
-                    <div className="flex items-center justify-between bg-teal-50 dark:bg-teal-950/30 rounded-lg px-2.5 py-1.5">
-                      <span className="text-[11px] font-bold text-teal-800 dark:text-teal-200">
-                        Crossword Game Engine
-                      </span>
-                      <span className="text-[9px] font-bold text-teal-600 dark:text-teal-400 bg-teal-100 dark:bg-teal-900/60 px-2 py-0.5 rounded">
-                        Interactive Matrix
-                      </span>
-                    </div>
-                    <div className="rounded-xl border border-slate-100 dark:border-white/5 bg-slate-50/70 dark:bg-[#181b24] p-2.5 space-y-1.5">
-                      <div className="flex items-center justify-between text-[10px] text-slate-500">
-                        <span>Active Clue 04 Across:</span>
-                        <span className="text-teal-600 dark:text-teal-400 font-bold">MATCH (5/5)</span>
-                      </div>
-                      <div className="grid grid-cols-5 gap-1 text-center font-bold text-slate-800 dark:text-white text-[11px]">
-                        <div className="p-1 rounded bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10">R</div>
-                        <div className="p-1 rounded bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10">E</div>
-                        <div className="p-1 rounded bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10">A</div>
-                        <div className="p-1 rounded bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10">C</div>
-                        <div className="p-1 rounded bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10">T</div>
                       </div>
                     </div>
                   </div>
@@ -594,7 +514,11 @@ export function ProjectsSection() {
               // SELECTED WORK
             </span>
             <h2 className="mt-3 font-syne text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-950 dark:text-white transition-colors">
-              Featured projects<span className="text-violet-600 dark:text-violet-400">.</span>
+              Featured{' '}
+              <RoughHighlight type="underline" strokeWidth={2.5} padding={2} delay={350}>
+                projects
+              </RoughHighlight>
+              <span className="text-violet-600 dark:text-violet-400">.</span>
             </h2>
           </div>
           <p className="max-w-md text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">

@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Download } from 'lucide-react'
 import heroBlack from '../assets/hero-section.png'
 import heroWhite from '../assets/hero-section-white.png'
+import cvPdf from '../assets/CV Nadhif Ararya W.pdf'
 import { Navbar } from './Navbar'
+import { RoughHighlight } from './RoughHighlight'
 
 const rotatingWords = ['DEVELOPER', 'FRONTEND', 'BACKEND', 'CODER']
 
@@ -38,8 +40,11 @@ export function HeroSection({ theme }: HeroSectionProps) {
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">
             // WHO I AM
           </span>
-          <h2 className="font-syne text-2xl font-black tracking-tight text-black dark:text-white mt-1 transition-colors">
-            JUSTDHIF<span className="text-violet-600 dark:text-violet-400">.</span>
+          <h2 className="font-syne text-2xl font-black tracking-tight text-black dark:text-white mt-1 whitespace-nowrap transition-colors">
+            <RoughHighlight type="underline" strokeWidth={2.5} padding={2} delay={1150}>
+              JUSTDHIF
+            </RoughHighlight>
+            <span className="text-violet-600 dark:text-violet-400">.</span>
           </h2>
           <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-800 dark:text-slate-200">
             Developer &amp; Student
@@ -47,21 +52,35 @@ export function HeroSection({ theme }: HeroSectionProps) {
           <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
             An active undergraduate student and passionate developer exploring both frontend interfaces and backend systems to craft responsive, reliable web applications.
           </p>
-          <a
-            href="#about"
-            className="group mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white transition hover:text-violet-600 dark:hover:text-violet-400 self-start"
-          >
-            <span className="border-b border-black dark:border-white group-hover:border-violet-600 dark:group-hover:border-violet-400 pb-0.5">About me</span>
-            <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-          </a>
+          <div className="mt-2.5 flex flex-wrap items-center gap-3.5">
+            <a
+              href="#about"
+              className="group inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black dark:text-white transition hover:text-violet-600 dark:hover:text-violet-400"
+            >
+              <span className="border-b border-black dark:border-white group-hover:border-violet-600 dark:group-hover:border-violet-400 pb-0.5">About me</span>
+              <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a
+              href={cvPdf}
+              download="CV Nadhif Ararya W.pdf"
+              aria-label="Download CV Nadhif Ararya W"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-white/20 bg-white/80 dark:bg-white/5 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-800 dark:text-white transition hover:border-violet-500 dark:hover:border-violet-400 hover:text-violet-600 dark:hover:text-violet-400 shadow-sm"
+            >
+              <Download className="h-3 w-3 transition-transform group-hover:translate-y-0.5" />
+              <span>Download CV</span>
+            </a>
+          </div>
         </div>
 
         <div className="flex flex-col border-t border-slate-100 dark:border-white/10 pt-3">
           <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">
             // CURRENT STATUS
           </span>
-          <h2 className="font-syne text-2xl font-black tracking-tight text-black dark:text-white mt-1 transition-colors">
-            AVAILABLE<span className="text-violet-600 dark:text-violet-400">.</span>
+          <h2 className="font-syne text-2xl font-black tracking-tight text-black dark:text-white mt-1 whitespace-nowrap transition-colors">
+            <RoughHighlight type="highlight" padding={[1, 6]} delay={1550}>
+              AVAILABLE
+            </RoughHighlight>
+            <span className="text-violet-600 dark:text-violet-400">.</span>
           </h2>
           <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-800 dark:text-slate-200">
             Open for Freelance &amp; Internships
@@ -100,8 +119,11 @@ export function HeroSection({ theme }: HeroSectionProps) {
         <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">
           // WHO I AM
         </span>
-        <h2 className="font-syne text-3xl xl:text-4xl font-black tracking-tight text-black dark:text-white mt-2 transition-colors">
-          JUSTDHIF<span className="text-violet-600 dark:text-violet-400">.</span>
+        <h2 className="font-syne text-3xl xl:text-4xl font-black tracking-tight text-black dark:text-white mt-2 whitespace-nowrap transition-colors">
+          <RoughHighlight type="underline" strokeWidth={2.5} padding={2} delay={1200}>
+            JUSTDHIF
+          </RoughHighlight>
+          <span className="text-violet-600 dark:text-violet-400">.</span>
         </h2>
         <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-800 dark:text-slate-200">
           Developer &amp; Student
@@ -109,13 +131,24 @@ export function HeroSection({ theme }: HeroSectionProps) {
         <p className="mt-2.5 text-xs xl:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
           An active undergraduate student and passionate developer exploring both frontend interfaces and backend systems. Combining clean code with modern architecture to craft responsive, performant, and reliable web applications.
         </p>
-        <a
-          href="#about"
-          className="group mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white transition hover:text-violet-600 dark:hover:text-violet-400"
-        >
-          <span className="border-b border-black dark:border-white group-hover:border-violet-600 dark:group-hover:border-violet-400 pb-0.5">Learn more about me</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1.5" />
-        </a>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <a
+            href="#about"
+            className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black dark:text-white transition hover:text-violet-600 dark:hover:text-violet-400"
+          >
+            <span className="border-b border-black dark:border-white group-hover:border-violet-600 dark:group-hover:border-violet-400 pb-0.5">Learn more about me</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1.5" />
+          </a>
+          <a
+            href={cvPdf}
+            download="CV Nadhif Ararya W.pdf"
+            aria-label="Download CV Nadhif Ararya W"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-slate-300 dark:border-white/20 bg-white/80 dark:bg-white/5 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-white backdrop-blur-sm transition hover:border-violet-500 dark:hover:border-violet-400 hover:text-violet-600 dark:hover:text-violet-400 shadow-sm"
+          >
+            <Download className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" />
+            <span>Download CV</span>
+          </a>
+        </div>
       </motion.div>
 
       <motion.div
@@ -127,8 +160,11 @@ export function HeroSection({ theme }: HeroSectionProps) {
         <span className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-slate-500">
           // CURRENT STATUS
         </span>
-        <h2 className="font-syne text-3xl xl:text-4xl font-black tracking-tight text-black dark:text-white mt-2 transition-colors">
-          AVAILABLE<span className="text-violet-600 dark:text-violet-400">.</span>
+        <h2 className="font-syne text-3xl xl:text-4xl font-black tracking-tight text-black dark:text-white mt-2 whitespace-nowrap transition-colors">
+          <RoughHighlight type="highlight" padding={[2, 6]} delay={1600}>
+            AVAILABLE
+          </RoughHighlight>
+          <span className="text-violet-600 dark:text-violet-400">.</span>
         </h2>
         <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.18em] text-slate-800 dark:text-slate-200">
           Open for Freelance &amp; Internships
